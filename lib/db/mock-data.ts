@@ -1,4 +1,4 @@
-import { Category, Product, Store, Review } from "./types";
+import { Category, Product, Store, Review, ReturnRequest, PayoutSettlement } from "./types";
 
 export const MOCK_CATEGORIES: Category[] = [
   {
@@ -727,5 +727,112 @@ export const MOCK_REVIEWS: Review[] = [
       "Jaipur blue pottery has such a unique quartz sheen. Safe lead-free glaze, beautifully packed, and looks radiant beside our brass lamps.",
     isVerifiedPurchase: true,
     createdAt: "2026-11-01T11:20:00Z",
+  },
+];
+
+export const MOCK_RETURN_REQUESTS: ReturnRequest[] = [
+  {
+    id: "ret-01",
+    orderId: "ord-sample-02",
+    orderNumber: "HK-2026-8812",
+    orderItemId: "item-01",
+    productId: "prod-01",
+    productTitle: "Kutch Ajrakh Indigo Modal Silk Saree",
+    productImage: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80",
+    storeId: "store-kutch",
+    storeName: "Kutch Natural Indigo Collective",
+    customerName: "Radhika Kulkarni",
+    customerPhone: "+91 98201 12345",
+    customerEmail: "radhika.k@example.com",
+    reason: "damaged_in_transit",
+    detailedNote:
+      "The outer courier carton was crushed during transit, and there is a 2-inch tear along the saree pallu border. Photos attached of packaging and torn section.",
+    evidenceImages: [
+      "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=400&q=80",
+    ],
+    status: "pending_artisan_review",
+    requestedAction: "replacement",
+    refundAmount: 8400,
+    sellerSplitReversal: 7560,
+    platformFeeReversal: 840,
+    createdAt: "2026-11-14T10:30:00Z",
+    updatedAt: "2026-11-14T10:30:00Z",
+  },
+  {
+    id: "ret-02",
+    orderId: "ord-sample-03",
+    orderNumber: "HK-2026-7241",
+    orderItemId: "item-04",
+    productId: "prod-16",
+    productTitle: "Jaipur Traditional Quartz Blue Floral Urn",
+    productImage: "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=800&q=80",
+    storeId: "store-jaipur",
+    storeName: "Jaipur Cobalt Blue Pottery",
+    customerName: "Devendra Verma",
+    customerPhone: "+91 97110 56789",
+    customerEmail: "d.verma@example.com",
+    reason: "damaged_in_transit",
+    detailedNote:
+      "Handle fractured upon unboxing despite bubble wrapping. Handcrafted ceramic neck shows hairline crack.",
+    evidenceImages: [
+      "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=400&q=80",
+    ],
+    status: "refund_processed",
+    requestedAction: "refund",
+    refundAmount: 3200,
+    sellerSplitReversal: 2880,
+    platformFeeReversal: 320,
+    sellerResponseNote:
+      "Artisan approved full Cashfree refund. Claim filed with Speed Post insured parcel coverage.",
+    createdAt: "2026-11-10T14:15:00Z",
+    updatedAt: "2026-11-11T09:00:00Z",
+  },
+];
+
+export const MOCK_PAYOUT_SETTLEMENTS: PayoutSettlement[] = [
+  {
+    id: "settle-01",
+    settlementNumber: "SET-2026-10492",
+    orderId: "ord-sample-01",
+    orderNumber: "HK-2026-9041",
+    storeId: "store-kutch",
+    grossAmount: 4800,
+    platformCommission: 480, // 10%
+    tcsDeduction: 48, // 1% GST TCS
+    netSettledAmount: 4272,
+    cashfreeTransferId: "CF_TRF_992817412",
+    status: "settled",
+    settledAt: "2026-11-13T16:45:00Z",
+    bankAccountMasked: "HDFC Bank (•••• 4921)",
+  },
+  {
+    id: "settle-02",
+    settlementNumber: "SET-2026-10420",
+    orderId: "ord-sample-02",
+    orderNumber: "HK-2026-8812",
+    storeId: "store-kutch",
+    grossAmount: 8400,
+    platformCommission: 840,
+    tcsDeduction: 84,
+    netSettledAmount: 7476,
+    cashfreeTransferId: "CF_TRF_992140911",
+    status: "in_escrow",
+    settledAt: "Pending return resolution",
+    bankAccountMasked: "HDFC Bank (•••• 4921)",
+  },
+  {
+    id: "settle-03",
+    settlementNumber: "SET-2026-09881",
+    orderId: "ord-sample-00",
+    orderNumber: "HK-2026-7729",
+    storeId: "store-kutch",
+    grossAmount: 3200,
+    platformCommission: 320,
+    tcsDeduction: 32,
+    netSettledAmount: 2848,
+    cashfreeTransferId: "CF_TRF_988172635",
+    status: "settled",
+    settledAt: "2026-11-08T11:20:00Z",
+    bankAccountMasked: "HDFC Bank (•••• 4921)",
   },
 ];

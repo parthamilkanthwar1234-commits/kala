@@ -16,9 +16,12 @@ import {
   Calendar,
   ShieldCheck,
   X,
+  Star,
 } from "lucide-react";
 import { formatPrice, formatDate } from "@/lib/utils";
 import { SITE_NAME } from "@/config/site";
+import ReviewModal from "@/components/craft/ReviewModal";
+import ReturnRequestModal from "@/components/craft/ReturnRequestModal";
 
 export default function OrderDetailPage() {
   const params = useParams();
@@ -29,6 +32,9 @@ export default function OrderDetailPage() {
   const [cancelModalOpen, setCancelModalOpen] = useState(false);
   const [cancelReason, setCancelReason] = useState("Customer requested cancellation");
   const [isCancelled, setIsCancelled] = useState(false);
+  const [reviewItem, setReviewItem] = useState<any>(null);
+  const [returnItem, setReturnItem] = useState<any>(null);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   useEffect(() => {
     try {
@@ -90,6 +96,22 @@ export default function OrderDetailPage() {
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+      {/* Toast Alert */}
+      {toastMessage && (
+        <div className="p-4 bg-[#7C8B6F]/20 border border-[#7C8B6F] text-[#4A3728] rounded-craft text-xs flex items-center justify-between gap-2 animate-in fade-in">
+          <div className="flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 text-[#7C8B6F] shrink-0" />
+            <span className="font-semibold">{toastMessage}</span>
+          </div>
+          <Link
+            href="/returns"
+            className="text-xs font-semibold text-[#B9613F] hover:underline"
+          >
+            Go to Returns & Refunds →
+          </Link>
+        </div>
+      )}
+
       {/* Back button & Status */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E3D8C6] pb-4">
         <Link
@@ -212,6 +234,25 @@ export default function OrderDetailPage() {
                     Platform Fee (10%): {formatPrice(item.platformCommission)}
                   </span>
                 </div>
+
+                {!isCancelled && (
+                  <div className="flex items-center gap-3 pt-2">
+                    <button
+                      onClick={() => setReviewItem(item)}
+                      className="px-3 py-1 bg-white border border-[#E3D8C6] hover:border-[#B9613F] text-[11px] font-semibold text-[#4A3728] hover:text-[#B9613F] rounded-craft-sm flex items-center gap-1 transition-colors"
+                    >
+                      <Star className="w-3.5 h-3.5 text-[#B9613F]" />
+                      <span>Review Artifact</span>
+                    </button>
+                    <button
+                      onClick={() => setReturnItem(item)}
+                      className="px-3 py-1 bg-white border border-[#E3D8C6] hover:border-red-300 text-[11px] font-semibold text-[#7A6A5A] hover:text-red-700 rounded-craft-sm flex items-center gap-1 transition-colors"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5" />
+                      <span>Return / Replace</span>
+                    </button>
+                  </div>
+                )}
               </div>
               <span className="text-sm font-bold text-[#4A3728]">
                 {formatPrice(item.totalPrice)}
@@ -322,6 +363,47 @@ export default function OrderDetailPage() {
             </div>
           </div>
         </div>
+      )}
+
+      {/* REVIEW SUBMISSION MODAL */}
+      {reviewItem && (
+        <ReviewModal
+          isOpen={!!reviewItem}
+          onClose={() => setReviewItem(null)}
+          productId={reviewItem.productId}
+          productTitle={reviewItem.productTitle}
+          productImage={reviewItem.productImage}
+          storeId={reviewItem.storeId}
+          storeName={reviewItem.storeName}
+          onReviewSubmitted={() => {
+            setToastMessage("Your verified review has been submitted to the craft archive.");
+            setTimeout(() => setToastMessage(null), 3000);
+          }}
+        />
+      )}
+
+      {/* RETURN CLAIM MODAL */}
+      {returnItem && (
+        <ReturnRequestModal
+          isOpen={!!returnItem}
+          onClose={() => setReturnItem(null)}
+          orderId={order.id}
+          orderNumber={order.orderNumber}
+          orderItemId={returnItem.id}
+          productId={returnItem.productId}
+          productTitle={returnItem.productTitle}
+          productImage={returnItem.productImage}
+          storeId={returnItem.storeId}
+          storeName={returnItem.storeName}
+          totalPrice={returnItem.totalPrice}
+          sellerAmount={returnItem.sellerAmount}
+          platformCommission={returnItem.platformCommission}
+          customerName={order.shippingAddress?.fullName || order.customerName || "Patron"}
+          onSubmitted={() => {
+            setToastMessage("Return claim submitted. Track progress in My Returns & Refunds.");
+            setTimeout(() => setToastMessage(null), 3500);
+          }}
+        />
       )}
     </div>
   );

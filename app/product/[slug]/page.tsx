@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { notFound, useParams } from "next/navigation";
 import {
@@ -24,6 +24,8 @@ import { formatPrice } from "@/lib/utils";
 import { useCart } from "@/lib/store/cart-store";
 import { CraftImage } from "@/components/craft/CraftImage";
 import { ProductCard } from "@/components/craft/ProductCard";
+import ReviewModal from "@/components/craft/ReviewModal";
+import { Review } from "@/lib/db/types";
 
 export default function ProductDetailPage({
   params,
@@ -41,6 +43,20 @@ export default function ProductDetailPage({
   const [customiseModalOpen, setCustomiseModalOpen] = useState(false);
   const [customiseDetails, setCustomiseDetails] = useState("");
   const [customiseSubmitted, setCustomiseSubmitted] = useState(false);
+  const [reviewModalOpen, setReviewModalOpen] = useState(false);
+  const [reviewsList, setReviewsList] = useState<Review[]>(MOCK_REVIEWS);
+
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem("hastkala_reviews");
+      if (stored) {
+        const parsed: Review[] = JSON.parse(stored);
+        setReviewsList([...parsed, ...MOCK_REVIEWS]);
+      }
+    } catch (e) {
+      console.error(e);
+    }
+  }, []);
 
   if (!product) {
     notFound();
@@ -349,7 +365,7 @@ export default function ProductDetailPage({
 
       {/* 3. PHOTO REVIEWS & PATRON FEEDBACK */}
       <section className="space-y-6">
-        <div className="flex items-baseline justify-between border-b border-[#E3D8C6] pb-4">
+        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 border-b border-[#E3D8C6] pb-4">
           <div>
             <span className="text-xs font-semibold uppercase tracking-widest text-[#7C8B6F]">
               Collector Impressions
@@ -358,38 +374,62 @@ export default function ProductDetailPage({
               Patron Reviews
             </h2>
           </div>
-          <span className="text-xs font-semibold text-[#4A3728]">
-            ★ {product.rating} / 5.0 (100% verified purchasers)
-          </span>
+          <div className="flex items-center gap-4">
+            <span className="text-xs font-semibold text-[#4A3728]">
+              ★ {product.rating} / 5.0 (100% verified purchasers)
+            </span>
+            <button
+              onClick={() => setReviewModalOpen(true)}
+              className="px-4 py-2 bg-white border border-[#B9613F] text-[#B9613F] hover:bg-[#B9613F] hover:text-white rounded-craft text-xs font-semibold flex items-center gap-1.5 transition-colors"
+            >
+              <Star className="w-3.5 h-3.5" />
+              <span>Write a Review</span>
+            </button>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {MOCK_REVIEWS.map((review) => (
-            <div
-              key={review.id}
-              className="p-5 rounded-craft bg-[#FBF8F2] border border-[#E3D8C6] space-y-3"
-            >
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-xs font-semibold text-[#4A3728]">{review.customerName}</p>
-                  <p className="text-[10px] text-[#7A6A5A]">{review.customerCity}</p>
+          {reviewsList
+            .filter((r) => !r.productId || r.productId === product.id || r.storeId === product.storeId)
+            .slice(0, 6)
+            .map((review) => (
+              <div
+                key={review.id}
+                className="p-5 rounded-craft bg-[#FBF8F2] border border-[#E3D8C6] space-y-3"
+              >
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-xs font-semibold text-[#4A3728]">{review.customerName}</p>
+                    <p className="text-[10px] text-[#7A6A5A]">{review.customerCity}</p>
+                  </div>
+                  <div className="flex text-[#B9613F]">
+                    {[...Array(review.rating)].map((_, i) => (
+                      <Star key={i} className="w-3.5 h-3.5 fill-[#B9613F]" />
+                    ))}
+                  </div>
                 </div>
-                <div className="flex text-[#B9613F]">
-                  {[...Array(review.rating)].map((_, i) => (
-                    <Star key={i} className="w-3.5 h-3.5 fill-[#B9613F]" />
-                  ))}
+                <h4 className="font-serif text-sm font-semibold text-[#4A3728]">
+                  &quot;{review.title}&quot;
+                </h4>
+                <p className="text-xs text-[#7A6A5A] leading-relaxed">{review.comment}</p>
+                {review.images && review.images.length > 0 && (
+                  <div className="flex gap-2 pt-1">
+                    {review.images.map((img, i) => (
+                      <img
+                        key={i}
+                        src={img}
+                        alt="Collector unboxing photo"
+                        className="w-14 h-14 rounded-craft-sm object-cover border border-[#E3D8C6]"
+                      />
+                    ))}
+                  </div>
+                )}
+                <div className="pt-2 flex items-center gap-1.5 text-[10px] text-[#7C8B6F] font-semibold">
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                  <span>Verified Handcrafted Purchase</span>
                 </div>
               </div>
-              <h4 className="font-serif text-sm font-semibold text-[#4A3728]">
-                &quot;{review.title}&quot;
-              </h4>
-              <p className="text-xs text-[#7A6A5A] leading-relaxed">{review.comment}</p>
-              <div className="pt-2 flex items-center gap-1.5 text-[10px] text-[#7C8B6F] font-semibold">
-                <ShieldCheck className="w-3.5 h-3.5" />
-                <span>Verified Handcrafted Purchase</span>
-              </div>
-            </div>
-          ))}
+            ))}
         </div>
       </section>
 
@@ -478,6 +518,20 @@ export default function ProductDetailPage({
           </div>
         </div>
       )}
+
+      {/* REVIEW SUBMISSION MODAL */}
+      <ReviewModal
+        isOpen={reviewModalOpen}
+        onClose={() => setReviewModalOpen(false)}
+        productId={product.id}
+        productTitle={product.title}
+        productImage={product.images[0]}
+        storeId={product.storeId}
+        storeName={product.store?.storeName || "Master Atelier"}
+        onReviewSubmitted={(newRev) => {
+          setReviewsList((prev) => [newRev, ...prev]);
+        }}
+      />
     </div>
   );
 }

@@ -135,18 +135,50 @@ git push -u origin main
 
 ---
 
-## 🧪 Phase 0 & Phase 1 Manual Test Checklist
+## 🏛️ Phase 2 Features (Artisan Storefronts, Seller Portal & Returns)
+
+1. **Master Artisan Storefronts (`/artisan/[storeSlug]`)**:
+   - Tabbed layout: **Catalog**, **Heritage & Studio**, **Techniques & GI Provenance**, **Collector Reviews**.
+   - Interactive artisan follow button with live follower counter.
+   - Atelier-specific product search and category filters.
+   - Direct bespoke commission modal linking patrons directly to master makers.
+2. **Artisan Seller Portal (`/seller/*`)**:
+   - **Dashboard (`/seller/dashboard`)**: Financial overview (Gross Sales, 90% Net Payouts, 10% Platform fee, Cashfree vendor settlement status) and real-time orders queue.
+   - **Products CRUD (`/seller/products`)**: Filter by status (Published, Draft, Out of Stock), in-line stock quantity updates, and "Add Handcrafted Piece" modal with live 90% artisan split preview.
+   - **Orders & Fulfilment (`/seller/orders`)**: Status tabs (Confirmed, In Crafting, Shipped, Delivered) and "Ship with Tracking" modal (Blue Dart, India Post Speed Post, DTDC, Delhivery).
+   - **Bespoke Customisations (`/seller/customisations`)**: Patron request queue, custom price quotation tool, crafting lead days submission, and accept/decline actions.
+   - **Returns & Disputes (`/seller/returns`)**: Photo evidence inspector, Cashfree split reversal calculator, 1-click refund approval, replacement offer, and Hastkala admin mediation escalation.
+   - **Cashfree Payouts Ledger (`/seller/payouts`)**: Itemised ledger of settled orders, 10% platform fee, 1% GST TCS deductions, bank transfer reference IDs, and CSV tax statement export.
+3. **Patron Experience & Trust**:
+   - **Verified Reviews Engine (`components/craft/ReviewModal.tsx`)**: 1-to-5 star rating, headline, detailed comment, and unboxing photo preview integrated on product pages and order history.
+   - **Patron Returns Tracker (`/returns`)**: Resolution center tracking return claims and Cashfree payment refund status.
+   - **Patron Wishlist (`/wishlist`)**: Saved masterworks collection with direct "Add to Cart" triggers.
+   - **Patron Profile (`/account`)**: Address book manager, verified OTP badge, and quick shortcuts.
+
+---
+
+## 🧪 Phase 0, Phase 1 & Phase 2 Manual Test Checklist
 
 - [x] **Dev Server**: Starts cleanly with zero errors on `http://localhost:3000`.
 - [x] **Unit Tests**: `npm.cmd test` passes 100% (Cashfree Easy Split ₹1,000 order = ₹900 seller, ₹100 platform).
-- [x] **Production Build**: `npm.cmd run build` successfully compiles all 24 static and dynamic routes.
+- [x] **Production Build**: `npm.cmd run build` successfully compiles all 33 static and dynamic routes.
 - [x] **Homepage (`/`)**: Hero, craft categories, featured products, "Made By Story" spotlight, reels teaser, and regional discovery links render.
 - [x] **Shop (`/shop`)**: Multi-faceted filtering by technique, region, price range, rating, customisability, and live search keyword.
-- [x] **Product Detail (`/product/[slug]`)**: High-res image gallery, GI provenance, artisan maker card, specifications, and bespoke customisation request modal.
+- [x] **Product Detail (`/product/[slug]`)**: High-res image gallery, GI provenance, artisan maker card, specifications, bespoke customisation request modal, and patron reviews with "Write a Review" modal.
 - [x] **Multi-Seller Cart (`/cart`)**: Items automatically grouped by artisan atelier, dynamic subtotal, and free shipping progress bar.
 - [x] **Cashfree Checkout (`/checkout`)**: Shipping address validation, Cashfree Easy Split breakdown preview, UPI / Card / Net Banking / COD selection, and sandbox payment simulation.
 - [x] **Order Success (`/checkout/success`)**: Order placed confirmation, Cashfree payment reference, and printable GST invoice.
-- [x] **Order Tracking (`/orders/[id]`)**: Animated milestone tracker (Placed -> Confirmed -> Crafting -> Dispatched -> Delivered), India Post tracking code, and cancellation refund action.
+- [x] **Order Tracking (`/orders/[id]`)**: Animated milestone tracker (Placed -> Confirmed -> Crafting -> Dispatched -> Delivered), India Post tracking code, cancellation refund, and direct "Review Artifact" + "Return / Replace" actions.
 - [x] **Customer Registration (`/auth/register`)**: Patron registration with 6-digit phone OTP verification (Mock provider fallback or live MSG91).
 - [x] **Seller Onboarding Wizard (`/seller/onboard`)**: 5-step wizard with local draft auto-saving, business details, storefront story, craft techniques, and Cashfree vendor KYC simulator.
+- [x] **Artisan Storefront (`/artisan/ajrakhpur-heritage`)**: Multi-tab store with catalog, heritage story, techniques, collector reviews, and bespoke commission modal.
+- [x] **Seller Dashboard (`/seller/dashboard`)**: Financial metrics, 90% net earnings, recent orders queue.
+- [x] **Seller Products CRUD (`/seller/products`)**: Add new handcrafted piece modal with photo, price, lead time, and stock editing.
+- [x] **Seller Orders & Dispatch (`/seller/orders`)**: Fulfilment tabs and carrier dispatch modal with consignment tracking number.
+- [x] **Seller Customisations (`/seller/customisations`)**: Patron bespoke enquiries queue with custom quotation proposal and lead days.
+- [x] **Seller Returns & Disputes (`/seller/returns`)**: Photo evidence review, Cashfree split reversal calculator, refund approval, and admin mediation contest.
+- [x] **Seller Cashfree Payouts (`/seller/payouts`)**: Automated T+1 settlement ledger, 10% platform fee, 1% GST TCS deductions, and export statement.
+- [x] **Patron Returns Center (`/returns`)**: Track active return/refund claims and Cashfree gateway credits.
+- [x] **Patron Wishlist (`/wishlist`)**: Saved craft pieces with quick bag addition.
+- [x] **Patron Account (`/account`)**: Profile info, delivery address editor, and quick links.
 - [x] **Policy Pages**: Cancellation (`/policies/cancellation`), Returns (`/policies/returns`), Refunds (`/policies/refunds`), Terms (`/terms`), Privacy (`/privacy`), and Sell (`/sell`).

@@ -140,3 +140,61 @@ export interface Review {
   createdAt: string;
   images?: string[];
 }
+
+export type ReturnReason =
+  | "damaged_in_transit"
+  | "wrong_item"
+  | "not_as_described"
+  | "quality_issue"
+  | "change_of_mind";
+
+export type ReturnStatus =
+  | "pending_artisan_review"
+  | "approved"
+  | "replacement_approved"
+  | "rejected"
+  | "refund_processed"
+  | "disputed";
+
+export interface ReturnRequest {
+  id: string;
+  orderId: string;
+  orderNumber: string;
+  orderItemId: string;
+  productId: string;
+  productTitle: string;
+  productImage: string;
+  storeId: string;
+  storeName: string;
+  customerName: string;
+  customerPhone: string;
+  customerEmail: string;
+  reason: ReturnReason;
+  detailedNote: string;
+  evidenceImages: string[];
+  status: ReturnStatus;
+  requestedAction: "refund" | "replacement";
+  refundAmount: number;
+  sellerSplitReversal: number;
+  platformFeeReversal: number;
+  sellerResponseNote?: string;
+  adminMediationNote?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface PayoutSettlement {
+  id: string;
+  settlementNumber: string;
+  orderId: string;
+  orderNumber: string;
+  storeId: string;
+  grossAmount: number;
+  platformCommission: number; // 10%
+  tcsDeduction: number; // 1% GST TCS
+  netSettledAmount: number; // 90% minus TCS
+  cashfreeTransferId: string;
+  status: "settled" | "in_escrow" | "reversed_for_return" | "processing";
+  settledAt: string;
+  bankAccountMasked: string;
+}
