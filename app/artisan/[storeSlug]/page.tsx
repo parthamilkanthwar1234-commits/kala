@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { getStoreBySlug, getProductsByStore, MOCK_REVIEWS } from "@/lib/db/mock-data";
 import { ProductCard } from "@/components/craft/ProductCard";
+import { CraftImage } from "@/components/craft/CraftImage";
 
 interface ArtisanPageProps {
   params: {
@@ -33,10 +34,13 @@ export default function ArtisanStorefrontPage({ params }: ArtisanPageProps) {
       {/* Banner & Atelier Hero */}
       <div className="relative bg-[#ECE3D2] border-b border-[#E3D8C6]">
         <div className="h-64 sm:h-80 w-full overflow-hidden relative">
-          <img
+          <CraftImage
             src={store.bannerUrl}
             alt={store.storeName}
-            className="w-full h-full object-cover"
+            fallbackText={store.storeName}
+            fallbackCraft={store.craftTradition}
+            className="w-full h-full"
+            priority
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
         </div>

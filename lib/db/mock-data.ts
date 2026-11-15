@@ -6,7 +6,7 @@ export const MOCK_CATEGORIES: Category[] = [
     name: "Handloom & Textiles",
     slug: "textiles",
     description: "Organic hand-spun cotton, Chanderi, Banarasi and natural-dyed block prints",
-    imageUrl: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=800&q=80",
+    imageUrl: "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=800&q=80",
     iconName: "Shirt",
     itemCount: 86,
   },
@@ -15,7 +15,7 @@ export const MOCK_CATEGORIES: Category[] = [
     name: "Terracotta & Clayware",
     slug: "pottery",
     description: "Earthy unglazed cookware, terracotta vases and Jaipur blue pottery",
-    imageUrl: "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=800&q=80",
+    imageUrl: "https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=800&q=80",
     iconName: "Flower2",
     itemCount: 52,
   },
@@ -24,7 +24,7 @@ export const MOCK_CATEGORIES: Category[] = [
     name: "Dhokra & Brass Craft",
     slug: "brass-metal",
     description: "Ancient 4,000-year lost-wax cast bell metal and engraved brass lamps",
-    imageUrl: "https://images.unsplash.com/photo-1590736704728-f4730bb30770?auto=format&fit=crop&w=800&q=80",
+    imageUrl: "https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?auto=format&fit=crop&w=800&q=80",
     iconName: "Hammer",
     itemCount: 44,
   },
@@ -66,8 +66,8 @@ export const MOCK_STORES: Store[] = [
     tagline: "16-step natural indigo & madder block printing from the Thar desert",
     brandStory:
       "We are 9th generation block printers living in Ajrakhpur, Kutch. Every single motif is hand-stamped onto breathable natural fabrics using carved teak blocks, wild indigo cakes, pomegranate rind, and tamarind gum, rinsed repeatedly in pure river water to lock colors for lifetimes.",
-    logoUrl: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80",
-    bannerUrl: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=1200&q=80",
+    logoUrl: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=300&q=80",
+    bannerUrl: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=1200&q=80",
     city: "Ajrakhpur",
     state: "Gujarat",
     craftTradition: "Ajrakh Resist Block Print",
@@ -87,7 +87,7 @@ export const MOCK_STORES: Store[] = [
     tagline: "Folk paintings on handmade cow-dung washed paper & wild tussar silk",
     brandStory:
       "Initiated by National Award-honoured master artist Sunita Devi Jha, our collective unites 40 rural women artists in Jitwarpur, Bihar. We preserve traditional Kohbar, Kachni, and Bharni painting rituals, passing down oral folklore across mother-daughter lineages.",
-    logoUrl: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80",
+    logoUrl: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=300&q=80",
     bannerUrl: "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=1200&q=80",
     city: "Jitwarpur",
     state: "Bihar",
@@ -108,7 +108,7 @@ export const MOCK_STORES: Store[] = [
     tagline: "4,000-year Harappan lost-wax bell metal casting by Bastar tribal smiths",
     brandStory:
       "In the dense forests of Kondagaon, our family preserves the prehistoric lost-wax (cire perdue) metal casting technique. Each piece requires hand-rolling thin beeswax threads over an earthen core, wrapping it in river clay, and pouring molten bell metal into wood-fired earthen hearths.",
-    logoUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+    logoUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80",
     bannerUrl: "https://images.unsplash.com/photo-1590736704728-f4730bb30770?auto=format&fit=crop&w=1200&q=80",
     city: "Kondagaon",
     state: "Chhattisgarh",
@@ -129,8 +129,8 @@ export const MOCK_STORES: Store[] = [
     tagline: "Quartz powder & Egyptian paste lead-free Blue Pottery atelier",
     brandStory:
       "Unique in the ceramic world, Jaipur Blue Pottery uses zero clay. We combine crushed quartz stone, glass powder, Multani mitti, and natural gum, firing each piece once in kiln ovens at 850°C. Hand-painted with cobalt and copper oxide brushwork that will never fade.",
-    logoUrl: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
-    bannerUrl: "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=1200&q=80",
+    logoUrl: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80",
+    bannerUrl: "https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=1200&q=80",
     city: "Kot Jewar",
     state: "Rajasthan",
     craftTradition: "Jaipur Blue Pottery",
@@ -166,7 +166,7 @@ export const MOCK_PRODUCTS: Product[] = [
     rating: 4.9,
     reviewCount: 38,
     images: [
-      "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=1000&q=80",
       "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1000&q=80",
     ],
     stockQuantity: 8,
@@ -192,7 +192,7 @@ export const MOCK_PRODUCTS: Product[] = [
     rating: 5.0,
     reviewCount: 24,
     images: [
-      "https://images.unsplash.com/photo-1609357605129-26f69add5d6e?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1000&q=80",
     ],
     stockQuantity: 12,
   },
@@ -242,7 +242,7 @@ export const MOCK_PRODUCTS: Product[] = [
     rating: 4.9,
     reviewCount: 19,
     images: [
-      "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=1000&q=80",
     ],
     stockQuantity: 6,
   },
@@ -317,7 +317,7 @@ export const MOCK_PRODUCTS: Product[] = [
     rating: 4.9,
     reviewCount: 11,
     images: [
-      "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1582562124811-c09040d0a901?auto=format&fit=crop&w=1000&q=80",
     ],
     stockQuantity: 3,
   },
@@ -367,7 +367,7 @@ export const MOCK_PRODUCTS: Product[] = [
     rating: 4.7,
     reviewCount: 16,
     images: [
-      "https://images.unsplash.com/photo-1582562124811-c09040d0a901?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=1000&q=80",
     ],
     stockQuantity: 7,
   },
@@ -517,7 +517,7 @@ export const MOCK_PRODUCTS: Product[] = [
     rating: 4.7,
     reviewCount: 12,
     images: [
-      "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?auto=format&fit=crop&w=1000&q=80",
     ],
     stockQuantity: 8,
   },
@@ -542,7 +542,7 @@ export const MOCK_PRODUCTS: Product[] = [
     rating: 4.9,
     reviewCount: 41,
     images: [
-      "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=1000&q=80",
     ],
     stockQuantity: 12,
   },
@@ -567,7 +567,7 @@ export const MOCK_PRODUCTS: Product[] = [
     rating: 4.8,
     reviewCount: 30,
     images: [
-      "https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=1000&q=80",
     ],
     stockQuantity: 16,
   },
@@ -592,7 +592,7 @@ export const MOCK_PRODUCTS: Product[] = [
     rating: 4.9,
     reviewCount: 22,
     images: [
-      "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=1000&q=80",
     ],
     stockQuantity: 20,
   },

@@ -22,11 +22,16 @@ import {
 import { getProductBySlug, getProductsByStore, MOCK_REVIEWS } from "@/lib/db/mock-data";
 import { formatPrice } from "@/lib/utils";
 import { useCart } from "@/lib/store/cart-store";
+import { CraftImage } from "@/components/craft/CraftImage";
 import { ProductCard } from "@/components/craft/ProductCard";
 
-export default function ProductDetailPage() {
-  const params = useParams();
-  const slug = params?.slug as string;
+export default function ProductDetailPage({
+  params,
+}: {
+  params: { slug: string };
+}) {
+  const clientParams = useParams();
+  const slug = params?.slug || (clientParams?.slug as string);
   const product = getProductBySlug(slug);
 
   const { addToCart, isInWishlist, toggleWishlist } = useCart();
@@ -89,14 +94,17 @@ export default function ProductDetailPage() {
         {/* LEFT: Image Gallery */}
         <div className="lg:col-span-7 space-y-4">
           <div className="relative aspect-square rounded-craft overflow-hidden border border-[#E3D8C6] bg-[#ECE3D2] shadow-craft">
-            <img
+            <CraftImage
               src={product.images[selectedImageIndex] || product.images[0]}
               alt={product.title}
-              className="w-full h-full object-cover"
+              fallbackText={product.title}
+              fallbackCraft={product.craftTechnique}
+              className="w-full h-full"
+              priority
             />
             <button
               onClick={() => toggleWishlist(product.id)}
-              className={`absolute top-4 right-4 p-2.5 rounded-full transition-all ${
+              className={`absolute top-4 right-4 p-2.5 rounded-full transition-all z-10 ${
                 inWishlist
                   ? "bg-[#B9613F] text-white"
                   : "bg-white/80 hover:bg-white text-[#4A3728] backdrop-blur-sm shadow-sm"
@@ -120,7 +128,7 @@ export default function ProductDetailPage() {
                       : "border-[#E3D8C6] opacity-70 hover:opacity-100"
                   }`}
                 >
-                  <img src={img} alt="" className="w-full h-full object-cover" />
+                  <CraftImage src={img} alt="" className="w-full h-full" />
                 </button>
               ))}
             </div>
