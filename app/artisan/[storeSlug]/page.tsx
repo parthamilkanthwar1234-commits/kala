@@ -98,10 +98,10 @@ export default function ArtisanStorefrontPage({ params }: ArtisanPageProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="relative -mt-16 sm:-mt-20 pb-8 flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
             <div className="flex flex-col sm:flex-row items-start sm:items-end gap-5">
-              <img
+              <CraftImage
                 src={store.logoUrl}
                 alt={store.storeName}
-                className="w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover border-4 border-[#FBF8F2] shadow-craft bg-[#FBF8F2]"
+                className="w-24 h-24 sm:w-28 sm:h-28 rounded-full border-4 border-[#FBF8F2] shadow-craft bg-[#FBF8F2] shrink-0"
               />
               <div className="space-y-1 text-white sm:text-[#4A3728]">
                 <div className="flex flex-wrap items-center gap-2 mb-1">

@@ -1,29 +1,29 @@
 "use client";
 
-import React, { useRef } from "react";
-import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import React from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
 
 /**
- * Top Scroll Progress Indicator Bar
+ * Subtle Top Scroll Progress Line
  */
 export function ScrollProgressBar() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 30,
+    stiffness: 120,
+    damping: 32,
     restDelta: 0.001,
   });
 
   return (
     <motion.div
-      className="fixed top-0 left-0 right-0 h-[3px] bg-[#B9613F] origin-left z-50 pointer-events-none"
+      className="fixed top-0 left-0 right-0 h-[2px] bg-[#B9613F] origin-left z-50 pointer-events-none"
       style={{ scaleX }}
     />
   );
 }
 
 /**
- * Smooth Fade & Slide Up on Scroll Viewport Enter
+ * Light, Responsive Reveal on Viewport Entry
  */
 interface ScrollRevealProps {
   children: React.ReactNode;
@@ -36,19 +36,19 @@ interface ScrollRevealProps {
 export function ScrollReveal({
   children,
   delay = 0,
-  duration = 0.65,
-  yOffset = 28,
+  duration = 0.45,
+  yOffset = 14,
   className = "",
 }: ScrollRevealProps) {
   return (
     <motion.div
       initial={{ opacity: 0, y: yOffset }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
+      viewport={{ once: true, amount: 0.05 }}
       transition={{
         duration,
         delay,
-        ease: [0.22, 1, 0.36, 1], // Custom smooth cubic-bezier
+        ease: [0.22, 1, 0.36, 1],
       }}
       className={className}
     >
@@ -58,7 +58,7 @@ export function ScrollReveal({
 }
 
 /**
- * Stagger Children Animation Container on Scroll
+ * Subtle Stagger Container
  */
 interface ScrollStaggerProps {
   children: React.ReactNode;
@@ -68,7 +68,7 @@ interface ScrollStaggerProps {
 
 export function ScrollStagger({
   children,
-  staggerDelay = 0.08,
+  staggerDelay = 0.05,
   className = "",
 }: ScrollStaggerProps) {
   const containerVariants = {
@@ -86,7 +86,7 @@ export function ScrollStagger({
       variants={containerVariants}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, margin: "-50px" }}
+      viewport={{ once: true, amount: 0.05 }}
       className={className}
     >
       {children}
@@ -102,11 +102,11 @@ export function StaggerItem({
   className?: string;
 }) {
   const itemVariants = {
-    hidden: { opacity: 0, y: 22 },
+    hidden: { opacity: 0, y: 12 },
     show: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
+      transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
     },
   };
 
@@ -118,52 +118,31 @@ export function StaggerItem({
 }
 
 /**
- * Rotating Artisan Seal that Rotates with Scroll
- */
-export function RotatingSeal() {
-  const { scrollY } = useScroll();
-  const rotate = useTransform(scrollY, [0, 2000], [0, 360]);
-
-  return (
-    <motion.div
-      style={{ rotate }}
-      className="w-24 h-24 rounded-full border-2 border-dashed border-[#B9613F]/50 flex items-center justify-center p-1.5 select-none"
-    >
-      <div className="w-full h-full rounded-full bg-[#B9613F]/10 border border-[#B9613F]/30 flex flex-col items-center justify-center text-center text-[#B9613F]">
-        <span className="text-[8px] uppercase tracking-widest font-bold">हस्तकला</span>
-        <span className="text-[7px] tracking-tight uppercase font-medium mt-0.5">ESTD 2026</span>
-        <span className="text-[6px] tracking-widest font-bold uppercase mt-0.5">GI CERTIFIED</span>
-      </div>
-    </motion.div>
-  );
-}
-
-/**
- * Running Marquee Ticker for Craft Heritage Mantras
+ * Quiet Museum Craft Ribbon Ticker
  */
 export function MarqueeTicker() {
   const phrases = [
-    "100% VERIFIED GI CRAFT",
-    "90% DIRECT ARTISAN PAYOUT",
-    "NATURAL INDIGO & MADDER",
-    "4000-YEAR HARAPPAN DHOKRA",
-    "HANDSPUN DESI ORGANIC COTTON",
-    "LEAD-FREE JAIPUR BLUE POTTERY",
-    "ZERO POWERLOOM DUPLICATION",
-    "INDIA POST INSURED DISPATCH",
+    "Verified GI Craft Heritage",
+    "90% Direct Artisan Settlement",
+    "Natural Indigo & Madder Root",
+    "Harappan Lost-Wax Dhokra",
+    "Handspun Desi Organic Cotton",
+    "Lead-Free Jaipur Quartz Pottery",
+    "Zero Powerloom Replication",
+    "Insured Pan-India Dispatch",
   ];
 
   return (
-    <div className="overflow-hidden whitespace-nowrap bg-[#4A3728] text-[#F6F0E6] py-2.5 border-y border-[#35261B] select-none text-[11px] font-sans tracking-[0.2em] uppercase">
+    <div className="overflow-hidden whitespace-nowrap bg-[#FBF8F2] text-[#4A3728] py-3 border-y border-[#E3D8C6] select-none text-[11px] font-sans tracking-[0.18em] uppercase">
       <motion.div
-        animate={{ x: [0, -1200] }}
-        transition={{ repeat: Infinity, ease: "linear", duration: 28 }}
-        className="inline-flex gap-8 items-center"
+        animate={{ x: ["0%", "-50%"] }}
+        transition={{ repeat: Infinity, ease: "linear", duration: 36 }}
+        className="inline-flex gap-10 items-center"
       >
         {phrases.concat(phrases).map((text, idx) => (
-          <span key={idx} className="inline-flex items-center gap-6">
-            <span className="font-medium text-[#FBF8F2]">{text}</span>
-            <span className="text-[#B9613F] text-xs">✦</span>
+          <span key={idx} className="inline-flex items-center gap-10">
+            <span className="font-medium text-[#4A3728]/85">{text}</span>
+            <span className="w-1 h-1 rounded-full bg-[#B9613F]" />
           </span>
         ))}
       </motion.div>

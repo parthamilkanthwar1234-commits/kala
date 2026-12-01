@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { Mail, Lock, Phone, ArrowRight, UserCheck, Store, ShieldCheck } from "lucide-react";
 import { SITE_NAME } from "@/config/site";
 
-export const DEMO_CREDENTIALS = {
+const DEMO_CREDENTIALS = {
   customer: {
     email: "patron@hastkala.in",
     password: "Patron@123",

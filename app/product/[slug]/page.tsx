@@ -306,17 +306,17 @@ export default function ProductDetailPage({
                   Handcrafted By
                 </span>
                 <div className="flex items-center gap-3">
-                  <img
+                  <CraftImage
                     src={product.store.logoUrl}
                     alt={product.store.storeName}
-                    className="w-12 h-12 rounded-full object-cover border border-[#E3D8C6]"
+                    className="w-12 h-12 rounded-full border border-[#E3D8C6] shrink-0"
                   />
                   <div>
                     <h4 className="font-serif text-base font-semibold text-[#4A3728]">
                       {product.store.storeName}
                     </h4>
                     <p className="text-xs text-[#7A6A5A]">
-                      {product.store.city}, {product.store.state} • {product.store.craftTradition}
+                      {product.store.city}, {product.store.state} · {product.store.craftTradition}
                     </p>
                   </div>
                 </div>
@@ -336,28 +336,71 @@ export default function ProductDetailPage({
         </div>
       </div>
 
-      {/* 2. "MADE BY STORY" DEEP DIVE */}
-      <section className="bg-[#FBF8F2] rounded-craft border border-[#E3D8C6] p-8 md:p-12 space-y-6">
-        <div className="max-w-3xl space-y-4">
-          <span className="text-xs font-semibold uppercase tracking-widest text-[#B9613F]">
-            The Provenance
-          </span>
-          <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#4A3728]">
-            The &quot;Made By Story&quot;
-          </h2>
-          <div className="prose prose-stone text-sm text-[#7A6A5A] leading-relaxed space-y-4">
-            <p>{product.description}</p>
-            <p>
-              Every element of this piece is created without commercial factories. From natural dye
-              extractions (such as wild pomegranate peels, fermented harda, and real indigo vats) to hand-turned
-              clay and lost-wax molds, the techniques used date back centuries.
-            </p>
-            <div className="p-4 rounded-craft bg-[#ECE3D2]/50 border-l-4 border-[#B9613F] text-xs text-[#4A3728] space-y-1">
-              <p className="font-semibold">Patron Care Note:</p>
+      {/* 2. "MADE BY STORY" PROVENANCE & SPLIT PASSPORT */}
+      <section className="bg-[#FBF8F2] rounded-craft border border-[#E3D8C6] p-6 sm:p-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div className="lg:col-span-7 space-y-4">
+            <span className="text-xs font-semibold uppercase tracking-widest text-[#B9613F]">
+              Craft Provenance
+            </span>
+            <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#4A3728]">
+              The &quot;Made By Story&quot;
+            </h2>
+            <div className="text-sm text-[#7A6A5A] leading-relaxed space-y-4">
+              <p>{product.description}</p>
               <p>
-                Because this is truly handcrafted, subtle organic variations in tint, glaze texture, and
-                carving contours are natural signatures of human hands, making your artifact completely unique.
+                Created completely outside industrial factories using traditional tooling — whether
+                hand-carved teak relief stamps, mineral vegetable vats, bamboo nib brushwork, or
+                hand-rolled beeswax lost-wax molds — preserving a living lineage from{" "}
+                <span className="font-medium text-[#4A3728]">{product.originRegion}</span>.
               </p>
+              <div className="p-4 rounded-craft bg-[#F6F0E6] border-l-4 border-[#B9613F] text-xs text-[#4A3728] space-y-1">
+                <p className="font-semibold">Patron Care Note</p>
+                <p className="text-[#7A6A5A]">
+                  Subtle variations in pigment density, handspun weave tension, or brass patina are
+                  natural hallmarks of handmade craft, making this artifact one of a kind.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Right: Transparent Settlement & Material Dossier */}
+          <div className="lg:col-span-5 bg-[#F6F0E6] border border-[#E3D8C6] rounded-craft p-6 space-y-5">
+            <div className="border-b border-[#E3D8C6] pb-3 flex items-center justify-between">
+              <h3 className="font-serif text-xl text-[#4A3728]">Atelier Provenance Passport</h3>
+              <Award className="w-4 h-4 text-[#B9613F]" />
+            </div>
+
+            <div className="space-y-3 text-xs">
+              <div className="flex justify-between gap-4 border-b border-[#E3D8C6]/60 pb-2">
+                <span className="text-[#7A6A5A]">Craft Tradition</span>
+                <span className="font-medium text-[#4A3728] text-right">{product.craftTechnique}</span>
+              </div>
+              <div className="flex justify-between gap-4 border-b border-[#E3D8C6]/60 pb-2">
+                <span className="text-[#7A6A5A]">Origin Cluster</span>
+                <span className="font-medium text-[#4A3728] text-right">{product.originRegion}</span>
+              </div>
+              <div className="flex justify-between gap-4 border-b border-[#E3D8C6]/60 pb-2">
+                <span className="text-[#7A6A5A]">Raw Material</span>
+                <span className="font-medium text-[#4A3728] text-right">{product.material}</span>
+              </div>
+            </div>
+
+            <div className="p-4 bg-[#FBF8F2] border border-[#E3D8C6] rounded-craft-sm space-y-2 text-xs">
+              <div className="flex items-center justify-between font-semibold text-[#4A3728]">
+                <span>Transparent Value Breakdown</span>
+                <span className="text-[#7C8B6F]">Cashfree Split</span>
+              </div>
+              <div className="flex justify-between text-[#7A6A5A]">
+                <span>Direct Artisan Share (90%)</span>
+                <span className="font-semibold text-[#4A3728]">
+                  {formatPrice(Math.round(product.price * 0.9))}
+                </span>
+              </div>
+              <div className="flex justify-between text-[#7A6A5A]">
+                <span>Platform Curation & Escrow (10%)</span>
+                <span>{formatPrice(Math.round(product.price * 0.1))}</span>
+              </div>
             </div>
           </div>
         </div>
@@ -376,11 +419,11 @@ export default function ProductDetailPage({
           </div>
           <div className="flex items-center gap-4">
             <span className="text-xs font-semibold text-[#4A3728]">
-              ★ {product.rating} / 5.0 (100% verified purchasers)
+              ★ {product.rating} / 5.0 · Verified Purchasers
             </span>
             <button
               onClick={() => setReviewModalOpen(true)}
-              className="px-4 py-2 bg-white border border-[#B9613F] text-[#B9613F] hover:bg-[#B9613F] hover:text-white rounded-craft text-xs font-semibold flex items-center gap-1.5 transition-colors"
+              className="px-4 py-2 bg-[#FBF8F2] border border-[#B9613F] text-[#B9613F] hover:bg-[#B9613F] hover:text-white rounded-craft text-xs font-semibold flex items-center gap-1.5 transition-colors"
             >
               <Star className="w-3.5 h-3.5" />
               <span>Write a Review</span>
@@ -388,48 +431,75 @@ export default function ProductDetailPage({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {reviewsList
-            .filter((r) => !r.productId || r.productId === product.id || r.storeId === product.storeId)
-            .slice(0, 6)
-            .map((review) => (
-              <div
-                key={review.id}
-                className="p-5 rounded-craft bg-[#FBF8F2] border border-[#E3D8C6] space-y-3"
-              >
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-xs font-semibold text-[#4A3728]">{review.customerName}</p>
-                    <p className="text-[10px] text-[#7A6A5A]">{review.customerCity}</p>
-                  </div>
-                  <div className="flex text-[#B9613F]">
-                    {[...Array(review.rating)].map((_, i) => (
-                      <Star key={i} className="w-3.5 h-3.5 fill-[#B9613F]" />
-                    ))}
-                  </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Rating Breakdown Summary Column */}
+          <div className="lg:col-span-4 bg-[#FBF8F2] border border-[#E3D8C6] rounded-craft p-6 space-y-4">
+            <div className="flex items-baseline gap-3">
+              <span className="font-serif text-4xl font-semibold text-[#4A3728]">
+                {product.rating}
+              </span>
+              <div className="text-xs text-[#7A6A5A]">
+                <div className="flex text-[#B9613F] mb-0.5">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-3.5 h-3.5 fill-[#B9613F]" />
+                  ))}
                 </div>
-                <h4 className="font-serif text-sm font-semibold text-[#4A3728]">
-                  &quot;{review.title}&quot;
-                </h4>
-                <p className="text-xs text-[#7A6A5A] leading-relaxed">{review.comment}</p>
-                {review.images && review.images.length > 0 && (
-                  <div className="flex gap-2 pt-1">
-                    {review.images.map((img, i) => (
-                      <img
-                        key={i}
-                        src={img}
-                        alt="Collector unboxing photo"
-                        className="w-14 h-14 rounded-craft-sm object-cover border border-[#E3D8C6]"
-                      />
-                    ))}
-                  </div>
-                )}
-                <div className="pt-2 flex items-center gap-1.5 text-[10px] text-[#7C8B6F] font-semibold">
-                  <ShieldCheck className="w-3.5 h-3.5" />
-                  <span>Verified Handcrafted Purchase</span>
-                </div>
+                <span>Based on {product.reviewCount} verified orders</span>
               </div>
-            ))}
+            </div>
+            <p className="text-xs text-[#7A6A5A] leading-relaxed border-t border-[#E3D8C6] pt-3">
+              Every review is tied to a completed delivery from{" "}
+              <span className="font-medium text-[#4A3728]">
+                {product.store?.storeName || "the studio"}
+              </span>
+              .
+            </p>
+          </div>
+
+          {/* Review Cards */}
+          <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-5">
+            {reviewsList
+              .filter((r) => !r.productId || r.productId === product.id || r.storeId === product.storeId)
+              .slice(0, 6)
+              .map((review) => (
+                <div
+                  key={review.id}
+                  className="p-5 rounded-craft bg-[#FBF8F2] border border-[#E3D8C6] space-y-3"
+                >
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-xs font-semibold text-[#4A3728]">{review.customerName}</p>
+                      <p className="text-[10px] text-[#7A6A5A]">{review.customerCity}</p>
+                    </div>
+                    <div className="flex text-[#B9613F]">
+                      {[...Array(review.rating)].map((_, i) => (
+                        <Star key={i} className="w-3.5 h-3.5 fill-[#B9613F]" />
+                      ))}
+                    </div>
+                  </div>
+                  <h4 className="font-serif text-sm font-semibold text-[#4A3728]">
+                    &quot;{review.title}&quot;
+                  </h4>
+                  <p className="text-xs text-[#7A6A5A] leading-relaxed">{review.comment}</p>
+                  {review.images && review.images.length > 0 && (
+                    <div className="flex gap-2 pt-1">
+                      {review.images.map((img, i) => (
+                        <CraftImage
+                          key={i}
+                          src={img}
+                          alt="Collector unboxing photo"
+                          className="w-14 h-14 rounded-craft-sm border border-[#E3D8C6]"
+                        />
+                      ))}
+                    </div>
+                  )}
+                  <div className="pt-2 flex items-center gap-1.5 text-[10px] text-[#7C8B6F] font-semibold">
+                    <ShieldCheck className="w-3.5 h-3.5" />
+                    <span>Verified Handcrafted Purchase</span>
+                  </div>
+                </div>
+              ))}
+          </div>
         </div>
       </section>
 

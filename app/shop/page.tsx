@@ -409,7 +409,9 @@ function ShopContent() {
                   <option value="textiles">Handloom & Textiles</option>
                   <option value="pottery">Terracotta & Clayware</option>
                   <option value="brass-metal">Dhokra & Brass Craft</option>
+                  <option value="wood-cane">Woodcraft & Bamboo</option>
                   <option value="paintings">Madhubani & Folk Art</option>
+                  <option value="jewellery">Tribal & Silver Filigree</option>
                 </select>
               </div>
 

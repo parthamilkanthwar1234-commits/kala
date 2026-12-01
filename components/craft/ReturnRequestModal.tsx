@@ -85,9 +85,7 @@ export default function ReturnRequestModal({
       detailedNote: detailedNote.trim(),
       evidenceImages: evidenceUrl.trim()
         ? [evidenceUrl.trim()]
-        : [
-            "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80",
-          ],
+        : ["/images/prod-ajrakh-saree.jpg"],
       status: "pending_artisan_review",
       requestedAction,
       refundAmount: totalPrice,
@@ -267,11 +265,7 @@ export default function ReturnRequestModal({
                   </span>
                   <button
                     type="button"
-                    onClick={() =>
-                      setEvidenceUrl(
-                        "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=600&q=80"
-                      )
-                    }
+                    onClick={() => setEvidenceUrl("/images/prod-blue-vase.jpg")}
                     className="text-[10px] text-[#B9613F] hover:underline"
                   >
                     Use Sample Damage Photo
